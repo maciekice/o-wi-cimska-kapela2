@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Oświęcimska Kapela – w 100% polskojęzyczny serwer Discord: CS, GTA 5, Gladiomori demo, cennik rang i unbanów, pomysły, boty oraz projekty.">
+  <meta name="theme-color" content="#0b1528">
+  <title>Oświęcimska Kapela — Polski Serwer Discord</title>
+  <style>
+    :root {
+      --bg: #081120;
+      --surface: rgba(16, 29, 54, 0.92);
+      --surface-2: rgba(24, 42, 77, 0.95);
+      --text: #f1f5f9;
+      --muted: #a6bdd8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-2: #38bdf8;
+      --danger: #e11d48;
+      --border: rgba(96, 165, 250, 0.28);
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --star: #facc15;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.24), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(225, 29, 72, 0.14), transparent 45%),
+        linear-gradient(180deg, #081120 0%, #0d1b34 55%, #091326 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 17, 32, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .brand span { color: var(--accent-2); }
+
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); background: var(--surface-2); }
+    .tab-btn.active { color: #fff; background: var(--accent); border-color: var(--accent-2); }
+
+    @keyframes discordPulse {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75), 0 0 20px rgba(88, 101, 242, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(56, 189, 248, 0), 0 0 28px rgba(56, 189, 248, 0.9); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0), 0 0 20px rgba(88, 101, 242, 0.7); }
+    }
+
+    .discord-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #5865f2 0%, #0ea5e9 100%);
+      border: 2px solid #bae6fd;
+      color: #ffffff !important;
+      font-weight: 900;
+      font-size: 0.88rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      text-decoration: none !important;
+      animation: discordPulse 2s infinite;
+      transition: transform 0.15s ease;
+    }
+
+    .discord-cta:hover { transform: scale(1.05); filter: brightness(1.08); }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover { background: var(--accent-hover); text-decoration: none; }
+    .btn-secondary { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover { background: #1f3663; }
+    .btn-small { padding: 7px 14px; font-size: 0.88rem; }
+
+    main { flex: 1; padding: 32px 0 56px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 { margin: 0 0 12px; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.15; }
+    h2 { margin: 0 0 16px; font-size: 1.8rem; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    h3 { margin: 22px 0 10px; font-size: 1.25rem; color: var(--text); }
+    p { margin: 0 0 14px; }
+    .muted { color: var(--muted); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin: 18px 0 22px;
+    }
+
+    .art-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .art-banner { display: block; width: 100%; height: auto; }
+    .art-body { padding: 14px 16px; }
+    .art-body h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .art-body p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+    .warning-box {
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.5);
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 18px 0;
+    }
+
+    .phone-number { font-size: 1.65rem; font-weight: 800; letter-spacing: 1px; color: #fff; margin: 6px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 12px 0 24px;
+    }
+
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 1rem; }
+    th { background: var(--surface-2); color: var(--text); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .price { font-weight: 800; color: var(--accent-2); white-space: nowrap; }
+
+    ul.clean { margin: 0 0 16px; padding-left: 20px; }
+    ul.clean li { margin-bottom: 8px; }
+
+    .auth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    label { font-size: 0.92rem; color: var(--text); font-weight: 600; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(8, 17, 32, 0.9);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+    }
+
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-2); }
+
+    .status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      font-size: 0.92rem;
+    }
+
+    .status.ok { border-left: 4px solid var(--ok); }
+    .status.err { border-left: 4px solid var(--danger); }
+    .status.warn { border-left: 4px solid var(--warn); }
+    .hidden { display: none !important; }
+
+    .calc-result {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 8px;
+      background: rgba(8, 17, 32, 0.9);
+      border: 1px solid var(--border);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    /* Sekcja pomysłów, lajków i ulubionych */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent-2);
+    }
+
+    .idea-card {
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(8, 17, 32, 0.85);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .idea-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .idea-meta { font-size: 0.85rem; color: var(--muted); }
+
+    .idea-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .idea-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .action-btn.liked {
+      border-color: var(--danger);
+      background: rgba(225, 29, 72, 0.18);
+      color: #fda4af;
+    }
+
+    .action-btn.fav {
+      border-color: var(--star);
+      background: rgba(250, 204, 21, 0.16);
+      color: #fef08a;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(8, 17, 32, 0.88);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <div class="brand" id="brandHome" title="Wróć na Start">Oświęcimska <span>Kapela</span></div>
+      <nav class="tabs-nav" aria-label="Zakładki strony">
+        <button class="tab-btn active" type="button" data-tab="start">Start</button>
+        <button class="tab-btn" type="button" data-tab="nowosci">Nowości</button>
+        <button class="tab-btn" type="button" data-tab="gry">Gry i Duo</button>
+        <button class="tab-btn" type="button" data-tab="kanaly">Kanały</button>
+        <button class="tab-btn" type="button" data-tab="ekipa">Ekipa i Zasady</button>
+        <button class="tab-btn" type="button" data-tab="projekty">Projekty</button>
+        <button class="tab-btn" type="button" data-tab="pomysly">Pomysły</button>
+        <button class="tab-btn" type="button" data-tab="cennik">Cennik</button>
+        <button class="tab-btn" type="button" data-tab="logowanie">Logowanie</button>
+        <button class="tab-btn" type="button" data-tab="faq">FAQ</button>
+      </nav>
+      <a class="discord-cta" href="https://discord.gg/qrfuNsjT2" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.2a18.2 18.2 0 0 0-5.6 0L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9 .1 13.5.4 17.9a20 20 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4c3.8 1.8 8 1.8 11.7 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a20 20 0 0 0 6-3c.4-5.1-.7-9.6-3.4-13.5zM8.5 15.2c-1.1 0-2-1-2-2.2 0-1.2.9-2.2 2-2.2s2 1 2 2.2c0 1.2-.9 2.2-2 2.2zm7 0c-1.1 0-2-1-2-2.2 0-1.2.9-2.2 2-2.2s2 1 2 2.2c0 1.2-.9 2.2-2 2.2z"/>
+        </svg>
+        Wejdź na Discorda
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- START -->
+    <section id="tab-start" class="tab-panel active">
+      <span class="badge">100% PL • Aktywny Discord • Częste aktualizacje</span>
+      <h1>Oświęcimska Kapela</h1>
+      <p class="muted" style="font-size:1.1rem;max-width:780px;">
+        Dopracowany, wyłącznie polskojęzyczny serwer Discord dla graczy CS, GTA 5 i świeżych tytułów.
+        Mamy rozbudowane rangi, własne dźwięki i emotki, boty, głębokie projekty społecznościowe oraz
+        administrację, która bywa „śmiesznie niemiła” — ale zawsze uczciwa.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 28px;">
+        <a class="discord-cta" href="https://discord.gg/qrfuNsjT2" target="_blank" rel="noopener noreferrer">Dołącz teraz przez zaproszenie</a>
+        <button class="btn btn-secondary" type="button" data-goto="pomysly">Zobacz pomysły</button>
+        <button class="btn btn-secondary" type="button" data-goto="cennik">Zobacz wyraźny cennik</button>
+      </div>
+
+      <div class="game-grid">
+        <article class="art-card">
+          <svg class="art-banner" viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Counter-Strike">
+            <defs><linearGradient id="csBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>
+            <rect width="400" height="170" fill="url(#csBg)"/>
+            <circle cx="310" cy="85" r="52" fill="none" stroke="#38bdf8" stroke-width="3" opacity="0.5"/>
+            <line x1="250" y1="85" x2="370" y2="85" stroke="#38bdf8" stroke-width="2" opacity="0.6"/>
+            <line x1="310" y1="25" x2="310" y2="145" stroke="#38bdf8" stroke-width="2" opacity="0.6"/>
+            <circle cx="310" cy="85" r="6" fill="#38bdf8"/>
+            <text x="24" y="96" fill="#f8fafc" font-family="Arial, sans-serif" font-size="44" font-weight="900">CS</text>
+            <text x="24" y="128" fill="#bae6fd" font-family="Arial, sans-serif" font-size="14" font-weight="700">MECZE • 1V1 • EKIPA</text>
+          </svg>
+          <div class="art-body"><h3>Counter-Strike</h3><p>Stałe granie w ekipie, szybkie szukanie składu i luźne rozmowy na VC.</p></div>
+        </article>
+
+        <article class="art-card">
+          <svg class="art-banner" viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GTA 5">
+            <defs><linearGradient id="gtaBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="55%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#0b132b"/></linearGradient></defs>
+            <rect width="400" height="170" fill="url(#gtaBg)"/>
+            <rect x="255" y="65" width="28" height="105" fill="#0f172a" opacity="0.5"/>
+            <rect x="290" y="38" width="36" height="132" fill="#0f172a" opacity="0.65"/>
+            <rect x="334" y="80" width="34" height="90" fill="#0f172a" opacity="0.45"/>
+            <circle cx="310" cy="30" r="14" fill="#fde047" opacity="0.8"/>
+            <text x="24" y="96" fill="#f8fafc" font-family="Arial, sans-serif" font-size="40" font-weight="900">GTA 5</text>
+            <text x="24" y="128" fill="#e0f2fe" font-family="Arial, sans-serif" font-size="14" font-weight="700">ONLINE • RP • AKCJA</text>
+          </svg>
+          <div class="art-body"><h3>GTA 5 &amp; Online</h3><p>Wspólne sesje, akcje, własne kanały głosowe i klimatyczne wieczory.</p></div>
+        </article>
+
+        <article class="art-card">
+          <svg class="art-banner" viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gladiomori demo">
+            <defs><linearGradient id="glBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e40af"/><stop offset="100%" stop-color="#881337"/></linearGradient></defs>
+            <rect width="400" height="170" fill="url(#glBg)"/>
+            <polygon points="315,28 332,96 298,96" fill="#f8fafc" opacity="0.85"/>
+            <rect x="292" y="96" width="46" height="8" rx="4" fill="#38bdf8"/>
+            <rect x="310" y="104" width="10" height="28" rx="3" fill="#e2e8f0"/>
+            <text x="22" y="88" fill="#f8fafc" font-family="Arial, sans-serif" font-size="28" font-weight="900">GLADIOMORI</text>
+            <text x="22" y="120" fill="#fda4af" font-family="Arial, sans-serif" font-size="15" font-weight="700">NOWOŚĆ • DEMO</text>
+          </svg>
+          <div class="art-body"><h3>Gladiomori demo</h3><p>Świeży tytuł w ekipie — wspólne testy i relacje prosto z serwera.</p></div>
+        </article>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">Władze i twórca serwera</h3>
+        <ul class="clean" style="margin-bottom:0;">
+          <li><strong>Twórca serwera:</strong> Tiger Maksik</li>
+          <li><strong>Najwyższe rangi serwera obsługują również:</strong> Hex, Lekok oraz Nikoxi</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- NOWOŚCI -->
+    <section id="tab-nowosci" class="tab-panel">
+      <h2>Nowości i aktualizacje</h2>
+      <div class="art-card">
+        <svg class="art-banner" viewBox="0 0 900 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Baner nowości">
+          <defs><linearGradient id="newsBg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0f294d"/><stop offset="50%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#701a75"/></linearGradient></defs>
+          <rect width="900" height="180" fill="url(#newsBg)"/>
+          <circle cx="800" cy="90" r="120" fill="#38bdf8" opacity="0.16"/>
+          <text x="42" y="88" fill="#ffffff" font-family="Arial, sans-serif" font-size="40" font-weight="900">GLADIOMORI DEMO</text>
+          <text x="42" y="126" fill="#bae6fd" font-family="Arial, sans-serif" font-size="18" font-weight="600">Najnowsza gra, w którą obecnie gramy na Oświęcimskiej Kapeli</text>
+        </svg>
+        <div class="art-body">
+          <h3>Gladiomori demo — świeżo dodane</h3>
+          <p>Odpalamy wspólne sesje, testujemy mechaniki i na bieżąco wrzucamy informacje na serwerze oraz tutaj w zakładce Nowości.</p>
+        </div>
+      </div>
+      <div class="art-card">
+        <svg class="art-banner" viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aktualizacje serwera">
+          <rect width="900" height="120" fill="#10254a"/>
+          <rect x="700" y="34" width="150" height="16" rx="8" fill="#38bdf8" opacity="0.45"/>
+          <rect x="660" y="64" width="190" height="16" rx="8" fill="#60a5fa" opacity="0.3"/>
+          <text x="42" y="68" fill="#fff" font-family="Arial, sans-serif" font-size="26" font-weight="900">AKTUALIZACJE • EMOTKI • DŹWIĘKI</text>
+        </svg>
+        <div class="art-body">
+          <h3>Częsta edycja serwera i strony</h3>
+          <p>Regularnie aktualizujemy kanały, własne dźwięki, emotki, mechanikę ról oraz komunikaty o zmianach.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRY -->
+    <section id="tab-gry" class="tab-panel">
+      <h2>Gry, różnorodność i szukanie duo</h2>
+      <div class="game-grid">
+        <article class="art-card">
+          <svg class="art-banner" viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CS">
+            <rect width="400" height="150" fill="#172554"/>
+            <circle cx="320" cy="75" r="40" fill="none" stroke="#38bdf8" stroke-width="3"/>
+            <text x="24" y="88" fill="#fff" font-family="Arial, sans-serif" font-size="38" font-weight="900">CS</text>
+          </svg>
+          <div class="art-body"><h3>Counter-Strike</h3><p>Najczęściej odpalany tytuł do szybkich meczy i gry zespołowej.</p></div>
+        </article>
+        <article class="art-card">
+          <svg class="art-banner" viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GTA 5">
+            <rect width="400" height="150" fill="#0c4a6e"/>
+            <rect x="290" y="30" width="32" height="120" fill="#38bdf8" opacity="0.35"/>
+            <rect x="330" y="55" width="30" height="95" fill="#93c5fd" opacity="0.25"/>
+            <text x="24" y="88" fill="#fff" font-family="Arial, sans-serif" font-size="36" font-weight="900">GTA 5</text>
+          </svg>
+          <div class="art-body"><h3>GTA 5 / GTA Online</h3><p>Misje, swobodna jazda, RP i wspólne akcje na własnych VC.</p></div>
+        </article>
+        <article class="art-card">
+          <svg class="art-banner" viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minecraft">
+            <rect width="400" height="150" fill="#064e3b"/>
+            <rect x="275" y="42" width="44" height="44" fill="#22c55e" opacity="0.8"/>
+            <rect x="320" y="64" width="44" height="44" fill="#16a34a" opacity="0.65"/>
+            <text x="24" y="88" fill="#fff" font-family="Arial, sans-serif" font-size="28" font-weight="900">MINECRAFT</text>
+          </svg>
+          <div class="art-body"><h3>Minecraft &amp; inne</h3><p>Luźne sesje survival/budowanie i kanał głosowy dla wszystkich gier.</p></div>
+        </article>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Płatne gry i partnerzy do grania</h3>
+        <p class="muted" style="margin-bottom:0;">
+          Możemy zagrać praktycznie we wszystko. Jeśli chodzi o gry płatne, łączymy Cię z osobą z serwera,
+          która również posiada dany tytuł — to świetny sposób, żeby znaleźć swojego duo partnera albo stałą ekipę.
+        </p>
+      </div>
+    </section>
+
+    <!-- KANAŁY -->
+    <section id="tab-kanaly" class="tab-panel">
+      <h2>Kanały i boty serwera</h2>
+      <div class="game-grid">
+        <article class="art-card">
+          <svg class="art-banner" viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kanały tekstowe">
+            <rect width="400" height="140" fill="#102a4e"/>
+            <rect x="255" y="28" width="115" height="22" rx="6" fill="#38bdf8" opacity="0.35"/>
+            <rect x="235" y="60" width="135" height="22" rx="6" fill="#60a5fa" opacity="0.28"/>
+            <rect x="265" y="92" width="105" height="22" rx="6" fill="#93c5fd" opacity="0.22"/>
+            <text x="22" y="78" fill="#fff" font-family="Arial, sans-serif" font-size="26" font-weight="900"># TEKSTOWE</text>
+          </svg>
+          <div class="art-body">
+            <h3>Kanały tekstowe</h3>
+            <p>ogólny, informacje, memy, nożystowskie pogaduszki, ankiety, pisz kto gra, wszystkie gry, memy bez Michała, bot music, CS, strona internetowa, gdy trzeba.</p>
+          </div>
+        </article>
+        <article class="art-card">
+          <svg class="art-banner" viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kanały głosowe">
+            <rect width="400" height="140" fill="#1e2f5b"/>
+            <rect x="265" y="50" width="12" height="40" rx="6" fill="#38bdf8"/>
+            <rect x="285" y="34" width="12" height="72" rx="6" fill="#60a5fa"/>
+            <rect x="305" y="58" width="12" height="24" rx="6" fill="#38bdf8"/>
+            <rect x="325" y="42" width="12" height="56" rx="6" fill="#93c5fd"/>
+            <text x="22" y="78" fill="#fff" font-family="Arial, sans-serif" font-size="26" font-weight="900">VC GŁOSOWE</text>
+          </svg>
+          <div class="art-body">
+            <h3>Kanały głosowe</h3>
+            <p>jebane kurwy z maczetami, lobby, gry wszystkie, GTA, GTA i GTA Online, Minecraft, Epstein, kurwy cwelskie AFK do RP, debil.</p>
+          </div>
+        </article>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Boty i oprawa serwera</h3>
+        <ul class="clean" style="margin-bottom:0;">
+          <li><strong>Bot moderacyjny:</strong> automatycznie daje bany za spamowanie lub inne bardzo dziwne zachowania (standardowo ban 5 min).</li>
+          <li><strong>Bot muzyczny:</strong> w pełni kompatybilny ze wszystkimi aplikacjami muzycznymi (kod startowy: <strong>0,50 zł</strong>).</li>
+          <li><strong>Dodatki:</strong> własne emotki, dźwięki, bardzo rozbudowany system rang i mechanika serwera.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EKIPA I ZASADY -->
+    <section id="tab-ekipa" class="tab-panel">
+      <h2>Ekipa serwera, zasady i moderacja</h2>
+      <div class="art-card">
+        <svg class="art-banner" viewBox="0 0 900 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ekipa i zasady">
+          <defs><linearGradient id="ekBg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0f254a"/><stop offset="100%" stop-color="#1e40af"/></linearGradient></defs>
+          <rect width="900" height="130" fill="url(#ekBg)"/>
+          <polygon points="810,25 845,40 845,80 810,105 775,80 775,40" fill="none" stroke="#38bdf8" stroke-width="4" opacity="0.7"/>
+          <text x="42" y="72" fill="#fff" font-family="Arial, sans-serif" font-size="30" font-weight="900">TWÓRCA &amp; NAJWYŻSZE RANGI</text>
+          <text x="42" y="102" fill="#bae6fd" font-family="Arial, sans-serif" font-size="15" font-weight="600">Tiger Maksik • Hex • Lekok • Nikoxi</text>
+        </svg>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>Funkcja</th><th>Osoba</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Twórca serwera</strong></td><td>Tiger Maksik</td></tr>
+            <tr><td><strong>Najwyższe rangi serwera</strong></td><td>Hex</td></tr>
+            <tr><td><strong>Najwyższe rangi serwera</strong></td><td>Lekok</td></tr>
+            <tr><td><strong>Najwyższe rangi serwera</strong></td><td>Nikoxi</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Zasady i moderacja „w obie strony”</h3>
+        <ul class="clean" style="margin-bottom:0;">
+          <li><strong>Brak sztywnych narzuconych zasad:</strong> liczy się aktywność i nie wchodzenie innym w drogę.</li>
+          <li><strong>Spam i niemiłe słowa:</strong> automatyczny ban na 5 minut.</li>
+          <li><strong>Konflikty:</strong> jeśli jedna osoba dokucza drugiej, a tamta nie odpowiada — ban dostaje tylko prowokator. Jeśli druga osoba odpowie — obie dostają bana, ale odpowiadająca krótszego.</li>
+          <li><strong>Długość banów:</strong> zazwyczaj czasowe (maksymalnie do tygodnia). Permbany tylko za coś naprawdę złego albo bardzo długą nieaktywność.</li>
+          <li><strong>Eventy i nagrody:</strong> szukamy ludzi do ogarniania wydarzeń (wysoka ranga na start). Za świetne pomysły i dobre sprawowanie możliwe darmowe zakupy / bonusy.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJEKTY -->
+    <section id="tab-projekty" class="tab-panel">
+      <h2>Głębokie projekty Kapeli</h2>
+      <div class="art-card">
+        <svg class="art-banner" viewBox="0 0 900 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Projekty Kapeli">
+          <defs><linearGradient id="projBg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0b1f3f"/><stop offset="100%" stop-color="#1e40af"/></linearGradient></defs>
+          <rect width="900" height="160" fill="url(#projBg)"/>
+          <circle cx="790" cy="80" r="46" fill="#38bdf8" opacity="0.22"/>
+          <text x="42" y="76" fill="#fff" font-family="Arial, sans-serif" font-size="34" font-weight="900">GRY • FILMY • MECHANIKI</text>
+          <text x="42" y="112" fill="#bae6fd" font-family="Arial, sans-serif" font-size="16" font-weight="600">Długofalowe projekty społeczności Oświęcimskiej Kapeli</text>
+        </svg>
+      </div>
+      <div class="card">
+        <p>Oświęcimska Kapela ma za sobą i w planach naprawdę rozbudowane projekty — to znacznie więcej niż zwykły serwer do rozmów.</p>
+        <ul class="clean" style="margin-bottom:0;">
+          <li>Projekt tworzenia gry</li>
+          <li>Projekt tworzenia filmu</li>
+          <li>Rozbudowane systemy rang i autorskich mechanik serwera</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- NOWA ZAKŁADKA: POMYSŁY -->
+    <section id="tab-pomysly" class="tab-panel">
+      <h2>Pomysły społeczności</h2>
+      <div class="art-card">
+        <svg class="art-banner" viewBox="0 0 900 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pomysły społeczności">
+          <defs><linearGradient id="ideaBg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0c264a"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+          <rect width="900" height="130" fill="url(#ideaBg)"/>
+          <circle cx="800" cy="54" r="24" fill="#facc15" opacity="0.85"/>
+          <rect x="790" y="78" width="20" height="14" rx="4" fill="#e2e8f0"/>
+          <text x="42" y="68" fill="#fff" font-family="Arial, sans-serif" font-size="30" font-weight="900">WRZUCAJ • LAJKUJ • ULUBIONE</text>
+          <text x="42" y="98" fill="#bae6fd" font-family="Arial, sans-serif" font-size="15" font-weight="600">Najlepsze pomysły mogą dostać darmowe bonusy na serwerze</text>
+        </svg>
+      </div>
+
+      <form class="card" id="publicIdeaForm">
+        <h3 style="margin-top:0;">Dodaj nowy pomysł</h3>
+        <div class="auth-grid" style="margin-bottom:4px;">
+          <div class="field">
+            <label for="pubIdeaAuthor">Twój nick (opcjonalnie, jeśli zalogowany — wpisze się sam)</label>
+            <input id="pubIdeaAuthor" type="text" placeholder="np. Tiger Maksik / Gość">
+          </div>
+          <div class="field">
+            <label for="pubIdeaCat">Kategoria</label>
+            <select id="pubIdeaCat">
+              <option value="Projekt">Projekt</option>
+              <option value="Gra">Gra</option>
+              <option value="Event">Event</option>
+              <option value="Serwer">Serwer</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pubIdeaText">Treść pomysłu</label>
+          <textarea id="pubIdeaText" rows="3" required placeholder="np. Wspólne tworzenie projektów..."></textarea>
+        </div>
+        <button class="btn" type="submit">Dodaj pomysł do listy</button>
+      </form>
+
+      <div class="filter-bar" aria-label="Filtrowanie pomysłów">
+        <button class="filter-btn active" type="button" data-filter="all">Wszystkie</button>
+        <button class="filter-btn" type="button" data-filter="fav">Ulubione</button>
+        <button class="filter-btn" type="button" data-filter="top">Najwięcej lajków</button>
+      </div>
+
+      <div id="publicIdeasFeed"></div>
+    </section>
+
+    <!-- CENNIK -->
+    <section id="tab-cennik" class="tab-panel">
+      <h2>Wyraźny cennik rang, bota i wykupu banów</h2>
+      <div class="art-card">
+        <svg class="art-banner" viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cennik Kapeli">
+          <defs><linearGradient id="prBg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0e2a4f"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>
+          <rect width="900" height="120" fill="url(#prBg)"/>
+          <text x="42" y="68" fill="#fff" font-family="Arial, sans-serif" font-size="30" font-weight="900">RANGI • BOT MUZYCZNY • UNBANY</text>
+          <text x="42" y="96" fill="#e0f2fe" font-family="Arial, sans-serif" font-size="15" font-weight="600">Przejrzyste stawki i kalkulator poniżej</text>
+        </svg>
+      </div>
+
+      <div class="warning-box">
+        <div style="font-weight:700;color:#fda4af;">Numer telefonu do przelewu (Polska):</div>
+        <div class="phone-number">+48 734 423 683</div>
+        <div style="font-size:0.95rem;">
+          <strong>Uwaga:</strong> Numer służy wyłącznie do wpłat. W przypadku spamu na ten numer
+          <strong>numery będą blokowane</strong>, a osoba spamująca otrzyma <strong>zakaz wstępu na serwer</strong>.
+        </div>
+      </div>
+
+      <h3>1. Rangi i kod do bota muzycznego</h3>
+      <table>
+        <thead><tr><th>Pozycja</th><th>Opis / Warunki</th><th>Cena</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ranga na plus</strong></td><td>Można wykupić tylko jeden raz na osobę (brak ponownego wykupu)</td><td class="price">1,00 zł</td></tr>
+          <tr><td><strong>Ranga Moderatora</strong></td><td>Wykup do rangi moderatora</td><td class="price">5,00 zł</td></tr>
+          <tr><td><strong>Ranga Admina</strong></td><td>Wykup do rangi admina</td><td class="price">10,00 zł</td></tr>
+          <tr><td><strong>Kod do bota muzycznego</strong></td><td>Jednorazowa wstępna opłata za dostęp do bota muzycznego (wpłata na to samo konto)</td><td class="price">0,50 zł</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2. Wykup banów</h3>
+      <table>
+        <thead><tr><th>Rodzaj / długość bana</th><th>Warunki powrotu</th><th>Cena</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ban 5 minut</strong></td><td>Natychmiastowe zdjęcie bana</td><td class="price">0,10 zł</td></tr>
+          <tr><td><strong>Ban 10 minut</strong></td><td>Natychmiastowe zdjęcie bana</td><td class="price">0,20 zł</td></tr>
+          <tr><td><strong>Ban 1 godzina</strong></td><td>Natychmiastowe zdjęcie bana</td><td class="price">1,00 zł</td></tr>
+          <tr><td><strong>Ban 1 dzień</strong></td><td>Natychmiastowe zdjęcie bana</td><td class="price">5,00 zł</td></tr>
+          <tr><td><strong>Ban 1 tydzień</strong></td><td>Natychmiastowe zdjęcie bana</td><td class="price">10,00 zł</td></tr>
+          <tr><td><strong>Ban permanentny (opcja podstawowa)</strong></td><td>Powrót z najgorszą rangą i próbą odbudowania relacji</td><td class="price">20,00 zł</td></tr>
+          <tr><td><strong>Ban permanentny (opcja pełna)</strong></td><td>Powrót ze swoją starą rangą</td><td class="price">25,00 zł</td></tr>
+        </tbody>
+      </table>
+
+      <div class="card">
+        <h3 style="margin-top:0;">Kalkulator wykupu bana</h3>
+        <div class="field">
+          <label for="banType">Wybierz długość bana</label>
+          <select id="banType">
+            <option value="0.10">Ban 5 minut — 0,10 zł</option>
+            <option value="0.20">Ban 10 minut — 0,20 zł</option>
+            <option value="1.00">Ban 1 godzina — 1,00 zł</option>
+            <option value="5.00">Ban 1 dzień — 5,00 zł</option>
+            <option value="10.00">Ban 1 tydzień — 10,00 zł</option>
+            <option value="20.00">Permban (najgorsza ranga + odbudowa) — 20,00 zł</option>
+            <option value="25.00">Permban (powrót ze starą rangą) — 25,00 zł</option>
+          </select>
+        </div>
+        <div class="field">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:400;">
+            <input id="addBotCode" type="checkbox" style="width:auto;">
+            Dolicz kod startowy do bota muzycznego (+0,50 zł)
+          </label>
+        </div>
+        <div class="calc-result" id="calcResult">Do zapłaty: 0,10 zł</div>
+      </div>
+    </section>
+
+    <!-- LOGOWANIE -->
+    <section id="tab-logowanie" class="tab-panel">
+      <h2>Logowanie i rejestracja</h2>
+      <div class="art-card">
+        <svg class="art-banner" viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Panel logowania">
+          <defs><linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0f294d"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>
+          <rect width="900" height="120" fill="url(#lgBg)"/>
+          <circle cx="810" cy="48" r="18" fill="none" stroke="#bae6fd" stroke-width="5"/>
+          <path d="M778 96 C778 74, 842 74, 842 96" fill="none" stroke="#bae6fd" stroke-width="5"/>
+          <text x="42" y="68" fill="#fff" font-family="Arial, sans-serif" font-size="30" font-weight="900">PANEL KONTA • POMYSŁY</text>
+          <text x="42" y="96" fill="#e0f2fe" font-family="Arial, sans-serif" font-size="15" font-weight="600">Zaloguj się i wysyłaj pomysły prosto ze strony</text>
+        </svg>
+      </div>
+
+      <p class="muted">
+        Załóż konto, zaloguj się, wyloguj oraz wysyłaj pomysły — wszystkie trafiają od razu do zakładki <strong>Pomysły</strong>.
+      </p>
+
+      <div class="auth-grid" id="authForms">
+        <form class="card" id="loginForm">
+          <h3 style="margin-top:0;">Zaloguj się</h3>
+          <div class="field">
+            <label for="loginUser">Nick / Login</label>
+            <input id="loginUser" type="text" required autocomplete="username" placeholder="Wpisz swój nick">
+          </div>
+          <div class="field">
+            <label for="loginPass">Hasło</label>
+            <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Twoje hasło">
+          </div>
+          <button class="btn" type="submit">Zaloguj się</button>
+          <div class="status" id="loginStatus" aria-live="polite">Status: niezalogowany</div>
+        </form>
+
+        <form class="card" id="registerForm">
+          <h3 style="margin-top:0;">Załóż nowe konto</h3>
+          <div class="field">
+            <label for="regUser">Nick / Login</label>
+            <input id="regUser" type="text" minlength="3" required autocomplete="username" placeholder="np. kapelan_99">
+          </div>
+          <div class="field">
+            <label for="regPass">Hasło (min. 6 znaków)</label>
+            <input id="regPass" type="password" minlength="6" required autocomplete="new-password" placeholder="Minimum 6 znaków">
+          </div>
+          <button class="btn btn-secondary" type="submit">Zarejestruj konto</button>
+          <div class="status" id="regStatus" aria-live="polite">Wpisz nick i hasło, aby utworzyć konto.</div>
+        </form>
+      </div>
+
+      <div class="card hidden" id="userPanel">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;">
+          <div>
+            <h3 style="margin:0;">Witaj, <span id="panelUsername"></span>!</h3>
+            <div class="muted" style="font-size:0.9rem;">Ranga: <strong id="panelRole">Członek Kapeli</strong> • Status: Zalogowany</div>
+          </div>
+          <button class="btn btn-secondary btn-small" id="logoutBtn" type="button">Wyloguj się</button>
+        </div>
+
+        <form id="ideaForm">
+          <div class="field">
+            <label for="ideaText">Wyślij pomysł (pojawi się w zakładce Pomysły)</label>
+            <textarea id="ideaText" rows="3" required placeholder="Opisz swój pomysł..."></textarea>
+          </div>
+          <button class="btn btn-small" type="submit">Wyślij pomysł</button>
+        </form>
+        <div class="status ok hidden" id="panelIdeaStatus" style="margin-top:12px;">Pomysł został dodany do zakładki Pomysły!</div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="tab-faq" class="tab-panel">
+      <h2>FAQ — Najczęstsze pytania</h2>
+      <div class="art-card">
+        <svg class="art-banner" viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FAQ">
+          <defs><linearGradient id="fqBg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0f2547"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs>
+          <rect width="900" height="120" fill="url(#fqBg)"/>
+          <text x="795" y="84" fill="#e0f2fe" font-family="Arial, sans-serif" font-size="76" font-weight="900" opacity="0.35">?</text>
+          <text x="42" y="68" fill="#fff" font-family="Arial, sans-serif" font-size="30" font-weight="900">PYTANIA I ODPOWIEDZI</text>
+          <text x="42" y="96" fill="#e0f2fe" font-family="Arial, sans-serif" font-size="15" font-weight="600">Najważniejsze informacje o Oświęcimskiej Kapeli</text>
+        </svg>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Czy na serwerze są kanały po angielsku?</h3>
+        <p class="muted" style="margin-bottom:0;">Nie — serwer jest w 100% polskojęzyczny.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Jak działają zaproszenia?</h3>
+        <p class="muted" style="margin-bottom:0;">
+          W zależności od ustawień: publiczne, tylko dla zaproszonych albo od bardzo wysokiej rangi.
+          Aktualny link zaproszenia to: <a href="https://discord.gg/qrfuNsjT2" target="_blank" rel="noopener noreferrer">https://discord.gg/qrfuNsjT2</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><strong>Oświęcimska Kapela</strong> • Twórca: Tiger Maksik • Najwyższe rangi: Hex, Lekok, Nikoxi</div>
+      <div><a href="https://discord.gg/qrfuNsjT2" target="_blank" rel="noopener noreferrer">Dołącz na Discorda</a></div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* === ZAKŁADKI === */
+      var tabButtons = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".tab-panel");
+      var gotoButtons = document.querySelectorAll("[data-goto]");
+      var brandHome = document.getElementById("brandHome");
+
+      function openTab(tabName) {
+        var i;
+        for (i = 0; i < tabButtons.length; i++) {
+          tabButtons[i].className = "tab-btn" + (tabButtons[i].getAttribute("data-tab") === tabName ? " active" : "");
+        }
+        for (i = 0; i < tabPanels.length; i++) {
+          tabPanels[i].className = "tab-panel" + (tabPanels[i].id === "tab-" + tabName ? " active" : "");
+        }
+        if (tabName === "pomysly") renderPublicIdeas();
+        window.scrollTo(0, 0);
+      }
+
+      for (var i = 0; i < tabButtons.length; i++) {
+        (function (btn) {
+          btn.addEventListener("click", function () { openTab(btn.getAttribute("data-tab")); });
+        })(tabButtons[i]);
+      }
+
+      for (var j = 0; j < gotoButtons.length; j++) {
+        (function (btn) {
+          btn.addEventListener("click", function () { openTab(btn.getAttribute("data-goto")); });
+        })(gotoButtons[j]);
+      }
+
+      brandHome.addEventListener("click", function () { openTab("start"); });
+
+      /* === STORAGE === */
+      var USERS_KEY = "ok_users_v1";
+      var SESSION_KEY = "ok_session_v1";
+      var IDEAS_KEY = "ok_ideas_v2";
+      var currentFilter = "all";
+
+      function readJSON(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) { return fallback; }
+      }
+
+      function writeJSON(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+      }
+
+      function simpleHash(str) {
+        var hash = 5381;
+        for (var k = 0; k < str.length; k++) {
+          hash = ((hash << 5) + hash) + str.charCodeAt(k);
+          hash = hash & hash;
+        }
+        return "h_" + Math.abs(hash).toString(16);
+      }
+
+      function getIdeas() {
+        var list = readJSON(IDEAS_KEY, null);
+        if (!list) {
+          list = [
+            {
+              id: 1,
+              author: "Tiger Maksik",
+              category: "Projekt",
+              text: "Wspólne tworzenie projektów — np. nowa gra, film albo event dla całej Oświęcimskiej Kapeli.",
+              date: "Startowe",
+              likes: 3,
+              liked: false,
+              fav: true
+            },
+            {
+              id: 2,
+              author: "Hex",
+              category: "Gra",
+              text: "Turniej 1v1 w CS dla osób z serwera z nagrodą rangi.",
+              date: "Startowe",
+              likes: 2,
+              liked: false,
+              fav: false
+            }
+          ];
+          writeJSON(IDEAS_KEY, list);
+        }
+        return list;
+      }
+
+      function addIdea(author, category, text) {
+        var ideas = getIdeas();
+        var now = new Date();
+        var dateStr = now.toLocaleDateString("pl-PL") + " " + now.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
+        ideas.push({
+          id: Date.now(),
+          author: author,
+          category: category || "Projekt",
+          text: text,
+          date: dateStr,
+          likes: 0,
+          liked: false,
+          fav: false
+        });
+        writeJSON(IDEAS_KEY, ideas);
+        renderPublicIdeas();
+      }
+
+      /* === POMYSŁY, LAJKI, ULUBIONE === */
+      var publicIdeasFeed = document.getElementById("publicIdeasFeed");
+      var publicIdeaForm = document.getElementById("publicIdeaForm");
+      var pubIdeaAuthor = document.getElementById("pubIdeaAuthor");
+      var pubIdeaCat = document.getElementById("pubIdeaCat");
+      var pubIdeaText = document.getElementById("pubIdeaText");
+      var filterButtons = document.querySelectorAll(".filter-btn");
+
+      function renderPublicIdeas() {
+        var ideas = getIdeas().slice();
+        if (currentFilter === "fav") {
+          ideas = ideas.filter(function (it) { return !!it.fav; });
+        } else if (currentFilter === "top") {
+          ideas.sort(function (a, b) { return (b.likes || 0) - (a.likes || 0); });
+        } else {
+          ideas.reverse();
+        }
+
+        publicIdeasFeed.innerHTML = "";
+        if (!ideas.length) {
+          var empty = document.createElement("div");
+          empty.className = "card muted";
+          empty.textContent = currentFilter === "fav"
+            ? "Nie masz jeszcze żadnych pomysłów w ulubionych. Kliknij gwiazdkę przy wybranym pomyśle!"
+            : "Brak pomysłów. Dodaj pierwszy powyżej!";
+          publicIdeasFeed.appendChild(empty);
+          return;
+        }
+
+        for (var i = 0; i < ideas.length; i++) {
+          (function (item) {
+            var card = document.createElement("div");
+            card.className = "idea-card";
+
+            var top = document.createElement("div");
+            top.className = "idea-top";
+
+            var meta = document.createElement("div");
+            meta.className = "idea-meta";
+            meta.textContent = item.author + " • " + item.date;
+
+            var tag = document.createElement("span");
+            tag.className = "idea-tag";
+            tag.textContent = item.category || "Projekt";
+
+            top.appendChild(meta);
+            top.appendChild(tag);
+
+            var body = document.createElement("div");
+            body.textContent = item.text;
+
+            var actions = document.createElement("div");
+            actions.className = "idea-actions";
+
+            var likeBtn = document.createElement("button");
+            likeBtn.type = "button";
+            likeBtn.className = "action-btn" + (item.liked ? " liked" : "");
+            likeBtn.textContent = (item.liked ? "♥ Polubiono (" : "♡ Polub (") + (item.likes || 0) + ")";
+            likeBtn.addEventListener("click", function () {
+              var all = getIdeas();
+              for (var k = 0; k < all.length; k++) {
+                if (all[k].id === item.id) {
+                  all[k].liked = !all[k].liked;
+                  all[k].likes = (all[k].likes || 0) + (all[k].liked ? 1 : -1);
+                  if (all[k].likes < 0) all[k].likes = 0;
+                  break;
+                }
+              }
+              writeJSON(IDEAS_KEY, all);
+              renderPublicIdeas();
+            });
+
+            var favBtn = document.createElement("button");
+            favBtn.type = "button";
+            favBtn.className = "action-btn" + (item.fav ? " fav" : "");
+            favBtn.textContent = item.fav ? "★ W ulubionych" : "☆ Dodaj do ulubionych";
+            favBtn.addEventListener("click", function () {
+              var all = getIdeas();
+              for (var k = 0; k < all.length; k++) {
+                if (all[k].id === item.id) {
+                  all[k].fav = !all[k].fav;
+                  break;
+                }
+              }
+              writeJSON(IDEAS_KEY, all);
+              renderPublicIdeas();
+            });
+
+            actions.appendChild(likeBtn);
+            actions.appendChild(favBtn);
+
+            card.appendChild(top);
+            card.appendChild(body);
+            card.appendChild(actions);
+            publicIdeasFeed.appendChild(card);
+          })(ideas[i]);
+        }
+      }
+
+      for (var f = 0; f < filterButtons.length; f++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            currentFilter = btn.getAttribute("data-filter");
+            for (var x = 0; x < filterButtons.length; x++) {
+              filterButtons[x].className = "filter-btn" + (filterButtons[x] === btn ? " active" : "");
+            }
+            renderPublicIdeas();
+          });
+        })(filterButtons[f]);
+      }
+
+      publicIdeaForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var session = readJSON(SESSION_KEY, null);
+        var author = pubIdeaAuthor.value.trim() || (session && session.username) || "Gość";
+        var text = pubIdeaText.value.trim();
+        if (!text) return;
+        addIdea(author, pubIdeaCat.value, text);
+        pubIdeaText.value = "";
+      });
+
+      /* === LOGOWANIE === */
+      var loginForm = document.getElementById("loginForm");
+      var registerForm = document.getElementById("registerForm");
+      var loginStatus = document.getElementById("loginStatus");
+      var regStatus = document.getElementById("regStatus");
+      var authForms = document.getElementById("authForms");
+      var userPanel = document.getElementById("userPanel");
+      var panelUsername = document.getElementById("panelUsername");
+      var panelRole = document.getElementById("panelRole");
+      var logoutBtn = document.getElementById("logoutBtn");
+      var ideaForm = document.getElementById("ideaForm");
+      var ideaText = document.getElementById("ideaText");
+      var panelIdeaStatus = document.getElementById("panelIdeaStatus");
+
+      function setStatus(el, text, type) {
+        el.textContent = text;
+        el.className = "status" + (type ? " " + type : "");
+      }
+
+      function renderSession() {
+        var session = readJSON(SESSION_KEY, null);
+        if (session && session.username) {
+          authForms.className = "auth-grid hidden";
+          userPanel.className = "card";
+          panelUsername.textContent = session.username;
+          panelRole.textContent = session.role || "Członek Kapeli";
+        } else {
+          authForms.className = "auth-grid";
+          userPanel.className = "card hidden";
+        }
+      }
+
+      registerForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var username = document.getElementById("regUser").value.trim();
+        var password = document.getElementById("regPass").value;
+        var users = readJSON(USERS_KEY, {});
+        var key = username.toLowerCase();
+
+        if (username.length < 3) { setStatus(regStatus, "Nick musi mieć co najmniej 3 znaki.", "err"); return; }
+        if (password.length < 6) { setStatus(regStatus, "Hasło musi mieć co najmniej 6 znaków.", "err"); return; }
+        if (users[key]) { setStatus(regStatus, "Taki nick jest już zajęty.", "err"); return; }
+
+        users[key] = { username: username, passHash: simpleHash(password), role: "Członek Kapeli" };
+        writeJSON(USERS_KEY, users);
+        setStatus(regStatus, "Konto utworzone! Możesz się teraz zalogować.", "ok");
+        registerForm.reset();
+      });
+
+      loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var username = document.getElementById("loginUser").value.trim();
+        var password = document.getElementById("loginPass").value;
+        var users = readJSON(USERS_KEY, {});
+        var user = users[username.toLowerCase()];
+
+        if (!user || user.passHash !== simpleHash(password)) {
+          setStatus(loginStatus, "Błędny nick lub hasło.", "err");
+          return;
+        }
+
+        writeJSON(SESSION_KEY, { username: user.username, role: user.role });
+        setStatus(loginStatus, "Zalogowano pomyślnie!", "ok");
+        loginForm.reset();
+        renderSession();
+      });
+
+      logoutBtn.addEventListener("click", function () {
+        try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+        setStatus(loginStatus, "Status: wylogowano", "warn");
+        renderSession();
+      });
+
+      ideaForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var session = readJSON(SESSION_KEY, null);
+        if (!session) return;
+        var text = ideaText.value.trim();
+        if (!text) return;
+        addIdea(session.username, "Projekt", text);
+        ideaText.value = "";
+        panelIdeaStatus.className = "status ok";
+      });
+
+      /* === KALKULATOR === */
+      var banType = document.getElementById("banType");
+      var addBotCode = document.getElementById("addBotCode");
+      var calcResult = document.getElementById("calcResult");
+
+      function updateCalc() {
+        var total = parseFloat(banType.value) || 0;
+        if (addBotCode.checked) total += 0.50;
+        calcResult.textContent = "Do zapłaty: " + total.toFixed(2).replace(".", ",") + " zł";
+      }
+
+      banType.addEventListener("change", updateCalc);
+      addBotCode.addEventListener("change", updateCalc);
+      updateCalc();
+
+      renderSession();
+      renderPublicIdeas();
+    })();
+  </script>
+</body>
+</html>
